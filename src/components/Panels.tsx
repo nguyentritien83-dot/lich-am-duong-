@@ -23,6 +23,7 @@ export function SettingsPanel({ st, patch, onClose }: { st: Settings; patch: (p:
     <div className="ov" onMouseDown={e => e.target === e.currentTarget && onClose()}><div className="md">
       <h3>Cài đặt</h3>
       <label className="ck"><input type="checkbox" checked={st.alwaysOnTop} onChange={e => patch({ alwaysOnTop: e.target.checked })} /> Luôn ở trên cùng</label>
+      <label className="ck"><input type="checkbox" checked={st.locked} onChange={e => patch({ locked: e.target.checked })} /> Khóa vị trí và kích thước cửa sổ</label>
       <label className="ck"><input type="checkbox" checked={st.autoStart} onChange={e => patch({ autoStart: e.target.checked })} /> Tự chạy cùng Windows (khởi động ẩn dưới khay)</label>
       <label className="ck"><input type="checkbox" checked={st.sound} onChange={e => patch({ sound: e.target.checked })} /> Phát âm thanh khi nhắc</label>
       <label>Độ mờ cửa sổ: {Math.round(st.opacity * 100)}%</label>

@@ -4,8 +4,8 @@ import * as fs from 'fs';
 import * as os from 'os';
 
 interface Note { id: string; title: string; body: string; date: string; time: string; color: string; type: string; prio: number; remind: number; fired: boolean }
-interface Settings { alwaysOnTop: boolean; opacity: number; autoStart: boolean; sound: boolean; bounds: { x?: number; y?: number; width: number; height: number } }
-const DEF: Settings = { alwaysOnTop: false, opacity: 1, autoStart: false, sound: true, bounds: { width: 480, height: 760 } };
+interface Settings { alwaysOnTop: boolean; locked: boolean; ver: number; opacity: number; autoStart: boolean; sound: boolean; bounds: { x?: number; y?: number; width: number; height: number } }
+const DEF: Settings = { alwaysOnTop: false, locked: false, ver: 2, opacity: 1, autoStart: false, sound: true, bounds: { width: 340, height: 520 } };
 let data: { notes: Note[]; settings: Settings } = { notes: [], settings: { ...DEF } };
 let win: BrowserWindow | null = null, tray: Tray | null = null, quitting = false;
 const live = new Set<Notification>();
@@ -29,6 +29,7 @@ function load(): void {
       const j = JSON.parse(fs.readFileSync(f, 'utf8'));
       data.notes = (Array.isArray(j.notes) ? j.notes : []).map(clean).filter((x: Note | null): x is Note => !!x);
       data.settings = { ...DEF, ...(j.settings || {}), bounds: { ...DEF.bounds, ...((j.settings || {}).bounds || {}) } };
+      if (data.settings.ver !== 2) { data.settings.ver = 2; data.settings.bounds = { ...data.settings.bounds, width: DEF.bounds.width, height: DEF.bounds.height }; } // thu nhỏ cửa sổ một lần
       return;
     } catch { /* thử bản sao lưu */ }
   }
@@ -50,9 +51,10 @@ function createWindow(): void {
     const vis = screen.getAllDisplays().some(d => b.x! < d.bounds.x + d.bounds.width - 40 && b.x! + b.width > d.bounds.x + 40 && b.y! >= d.bounds.y - 10 && b.y! < d.bounds.y + d.bounds.height - 40);
     if (!vis) { delete b.x; delete b.y; }
   }
-  win = new BrowserWindow({ ...b, minWidth: 400, minHeight: 540, frame: false, show: false, resizable: true, alwaysOnTop: s.alwaysOnTop, icon: iconPath, title: 'Lịch Âm Dương',
+  win = new BrowserWindow({ ...b, minWidth: 300, minHeight: 420, frame: false, show: false, resizable: !s.locked, alwaysOnTop: s.alwaysOnTop, icon: iconPath, title: 'Lịch Âm Dương',
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true } });
   win.setOpacity(Math.max(0.4, Math.min(1, s.opacity)));
+  win.setMovable(!s.locked);
   win.loadFile(path.join(__dirname, '../dist-renderer/index.html'));
   win.once('ready-to-show', () => { if (!process.argv.includes('--hidden')) win?.show(); });
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
@@ -119,6 +121,7 @@ function ipc(): void {
     const s = data.settings;
     if (typeof p?.alwaysOnTop === 'boolean') { s.alwaysOnTop = p.alwaysOnTop; win?.setAlwaysOnTop(p.alwaysOnTop); }
     if (typeof p?.opacity === 'number') { s.opacity = Math.max(0.4, Math.min(1, p.opacity)); win?.setOpacity(s.opacity); }
+    if (typeof p?.locked === 'boolean') { s.locked = p.locked; win?.setMovable(!p.locked); win?.setResizable(!p.locked); }
     if (typeof p?.sound === 'boolean') s.sound = p.sound;
     if (typeof p?.autoStart === 'boolean') { s.autoStart = p.autoStart; app.setLoginItemSettings({ openAtLogin: p.autoStart, args: ['--hidden'] }); }
     save(); return s;

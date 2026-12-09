@@ -33,10 +33,11 @@ export default function App() {
 
   return (
     <div className="app">
-      <div className="bar drag">
+      <div className={'bar' + (st?.locked ? '' : ' drag')}>
         <span className="ttl">📅 Lịch Âm Dương</span><span className="sp" />
         <button title="Ghi chú" onClick={() => setModal({ k: 'list' })}>📝{pending > 0 && <b className="dot">{pending}</b>}</button>
         <button title="Cài đặt" onClick={() => setModal({ k: 'set' })}>⚙</button>
+        <button title={st?.locked ? 'Mở khóa vị trí' : 'Khóa vị trí'} className={st?.locked ? 'on' : ''} onClick={() => st && patch({ locked: !st.locked })}>{st?.locked ? '🔒' : '🔓'}</button>
         <button title="Luôn ở trên cùng" className={st?.alwaysOnTop ? 'on' : ''} onClick={() => st && patch({ alwaysOnTop: !st.alwaysOnTop })}>📌</button>
         <button title="Thu nhỏ" onClick={() => window.api.minimize()}>–</button>
         <button title="Ẩn xuống khay hệ thống" className="x" onClick={() => window.api.hide()}>✕</button>
@@ -47,7 +48,7 @@ export default function App() {
           <button className="ib" aria-label="Tháng trước" onClick={() => setCur(new Date(cur.getFullYear(), cur.getMonth() - 1, 1))}>‹</button>
           <button className="btn" onClick={() => { setCur(midnight()); setSel(midnight()); }}>Hôm nay</button>
           <button className="ib" aria-label="Tháng sau" onClick={() => setCur(new Date(cur.getFullYear(), cur.getMonth() + 1, 1))}>›</button>
-          <button className="btn p" onClick={() => setModal({ k: 'edit' })}>+ Ghi chú</button>
+          <button className="ib p" title="Thêm ghi chú" aria-label="Thêm ghi chú" onClick={() => setModal({ k: 'edit' })}>+</button>
         </div>
         <div className="sub">Hôm nay: {lunFull(new Date())}</div>
         <div className="grid">

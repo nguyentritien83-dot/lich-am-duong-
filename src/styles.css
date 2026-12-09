@@ -29,3 +29,17 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;bo
 .sw{display:flex;gap:8px}.sw button{width:26px;height:26px;border-radius:50%;border:3px solid transparent}.sw .on{border-color:var(--ink)}
 .seg{display:flex;background:var(--accs);border-radius:16px;padding:3px;margin:8px 0}.seg button{flex:1;padding:4px;border-radius:13px;color:var(--mut);font-weight:600}.seg .on{background:var(--card);color:var(--acc)}
 .err{color:var(--red);margin-top:8px}
+
+/* ===== Giao diện gọn ===== */
+body{font-size:12px}
+.bar{padding:3px 6px}.bar button{width:26px;height:24px;font-size:12px}.ttl{font-size:12px}
+.body{padding:8px 10px}
+.nav{gap:4px}.nav h1{font-size:15px}
+.ib{width:26px;height:26px;font-size:15px}.ib.p{background:var(--acc);color:#fff}.btn{padding:3px 10px;font-size:12px}
+.sub{font-size:10.5px;margin:2px 0}
+.grid{gap:1px;margin-top:6px}.dow{font-size:10.5px;padding:1px 0}
+.c{aspect-ratio:1/.9;border-radius:9px;border-width:1.5px}
+.c .n{font-size:14px}.c .l{font-size:9px}.nd i{width:4px;height:4px}.c.h::after{top:3px;right:5px;width:5px;height:5px}
+.info{margin-top:6px;padding-top:8px}.info h2{font-size:13px}.lu{font-size:11px}
+.row{padding:5px 8px;margin:4px 0;border-radius:8px;font-size:12px}
+.ov{padding:8px}.md{padding:12px;max-width:320px}
