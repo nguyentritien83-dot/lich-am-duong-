@@ -1,0 +1,60 @@
+{
+  "name": "lich-am-duong",
+  "version": "1.0.0",
+  "description": "Lịch Âm Dương Việt Nam - phần mềm desktop Windows",
+  "author": "Lịch Âm Dương",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "test": "tsc -p tsconfig.test.json && node scripts/test-lunar.cjs",
+    "build:app": "vite build && tsc -p tsconfig.electron.json",
+    "start": "npm run build:app && electron .",
+    "dist": "npm run build:app && electron-builder --win nsis --x64 --publish never"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.6.2",
+    "vite": "^5.4.8"
+  },
+  "build": {
+    "appId": "vn.lichamduong.app",
+    "productName": "Lịch Âm Dương",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "dist-renderer/**",
+      "dist-electron/**",
+      "build/icon.png",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "deleteAppDataOnUninstall": false,
+      "shortcutName": "Lịch Âm Dương",
+      "artifactName": "LichAmDuong-Setup.exe"
+    },
+    "copyright": "Lịch Âm Dương"
+  }
+}

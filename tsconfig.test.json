@@ -1,0 +1,1 @@
+{"compilerOptions":{"target":"ES2020","module":"CommonJS","strict":true,"skipLibCheck":true,"outDir":".test-build","rootDir":"src"},"files":["src/util.ts","src/lunar.ts"]}
